@@ -66,19 +66,6 @@ Delete the claude-notif-hook entries from `~/.claude/settings.json`, then
 
 See [default-config.toml](default-config.toml).
 
-| Key | Default | Meaning |
-|---|---|---|
-| `url`, `topic`, `token` | `http://127.0.0.1:2586`, `claude`, none | where to publish |
-| `ready` | `true` | push when the conversation goes idle |
-| `blocked` | `true` | push when Claude asks something |
-| `body_max_len` | `180` | characters of the closing message in a ready push |
-| `ready_window_secs` | `1800` | how long one ready push covers the same prompt |
-| `working_window_secs` | `7200` | how long a session counts as busy after a turn ends on running work |
-| `agent_window_secs` | `1800` | how long a subagent counts as running |
-| `blocked_window_secs` | `10` | how long one push covers the same question |
-| `link`, `link_base` | `true`, `claude://code` | tap-to-open link to the conversation |
-| `timeout_secs` | `3` | HTTP timeout |
-
 ## License
 
 AGPL-3.0-or-later. See [LICENSE](LICENSE).
