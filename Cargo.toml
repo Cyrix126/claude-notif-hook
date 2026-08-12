@@ -1,0 +1,28 @@
+[package]
+name = "claude-notif-hook"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.86"
+license = "AGPL-3.0-or-later"
+description = "Claude Code hook that pushes one phone notification per prompt, when the conversation is idle and waiting for you, without needing Google services"
+readme = "README.md"
+keywords = ["claude", "ntfy", "notifications", "unifiedpush", "hook"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "claude-notif-hook"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.6", features = ["derive"] }
+confy = "2.0.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", features = ["native-certs"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[dev-dependencies]
+toml = "1.1.4"

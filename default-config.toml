@@ -1,0 +1,41 @@
+# Default claude-notif-hook configuration.
+# Copy to ~/.config/claude-notif/config.toml and chmod 600: it holds the token.
+# Every key below has a default; only url and token usually need setting.
+
+# The ntfy server to publish to, the topic the phone subscribes to, and the
+# access token for it.
+url = "http://127.0.0.1:2586"
+topic = "claude"
+token = "tk_CHANGEME"
+
+timeout_secs = 3
+
+# Push when the conversation goes idle and it is your turn to type.
+ready = true
+
+# Push when Claude asks you something.
+blocked = true
+
+# Characters of Claude's closing message carried in a ready push.
+body_max_len = 180
+
+# How long one ready push covers the same prompt.
+ready_window_secs = 1800
+
+# How long a session counts as busy after a turn ends on running work.
+working_window_secs = 7200
+
+# How long a subagent counts as running.
+agent_window_secs = 1800
+
+# How long one push covers the same question.
+blocked_window_secs = 10
+
+# Attach a tap-to-open link to the conversation. A session running without
+# Remote Control carries no link.
+link = true
+
+# Link base, with the session id appended. "claude://code" opens the app.
+# "https://claude.ai/code" opens the browser until Android has verified the
+# domain for the app.
+link_base = "claude://code"
